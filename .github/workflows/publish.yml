@@ -5,9 +5,10 @@
 #
 # Auth is npm trusted publishing: the package names this repository and
 # this workflow file as its publisher, and the OIDC token proves the run is
-# that workflow, so no npm token exists anywhere. The runner's npm is too
-# old to exchange that token, hence the upgrade step. Trusted publishing
-# cannot do a package's first publish, so 0.1.0 went out by hand.
+# that workflow, so no npm token exists anywhere. The publisher is
+# stage-only (npm's recommended setting): the run stages the version and a
+# maintainer approves it on npmjs.com with 2FA before it goes live. The
+# runner's npm is too old for OIDC and staging, hence the upgrade step.
 
 name: Publish
 
@@ -30,12 +31,13 @@ jobs:
           registry-url: https://registry.npmjs.org
           cache: npm
       - run: npm install -g npm@latest
+      - run: npm --version
       - run: npm ci
       - run: npm run lint
       - run: npm run build
       - run: npm test
       # n8n-node's prepublishOnly guard refuses a publish unless
       # RELEASE_MODE is set; the GitHub release is the release step here.
-      - run: npm publish --provenance --access public
+      - run: npm stage publish --provenance --access public
         env:
           RELEASE_MODE: "1"
