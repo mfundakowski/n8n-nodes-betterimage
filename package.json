@@ -1,0 +1,58 @@
+{
+  "name": "n8n-nodes-betterimage",
+  "version": "0.1.0",
+  "description": "n8n node for betterimage.io: render social cards and OG images from your saved templates, or build signed og:image URLs.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "og image",
+    "open graph",
+    "social card",
+    "image generation",
+    "betterimage"
+  ],
+  "license": "MIT",
+  "homepage": "https://betterimage.io/api",
+  "author": {
+    "name": "betterimage.io",
+    "email": "hello@betterimage.io",
+    "url": "https://betterimage.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mfundakowski/n8n-nodes-betterimage.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "node --test test/*.test.js",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/BetterimageApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Betterimage/Betterimage.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "*",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
