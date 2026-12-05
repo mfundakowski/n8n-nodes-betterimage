@@ -1,7 +1,14 @@
-# Publishes to npm with a provenance statement when a GitHub release is
-# published. n8n's Creator Portal only accepts nodes published this way
-# (since 2026-05-01). Needs the NPM_TOKEN secret, or npm trusted publishing
-# configured for this repository.
+# Publishes the version in package.json when a GitHub release is published.
+# `--provenance` attaches a signed attestation tying the tarball to this
+# repository and commit; n8n's Creator Portal only accepts nodes published
+# this way (since 2026-05-01).
+#
+# Auth is npm trusted publishing: the package names this repository and
+# this workflow file as its publisher, and the OIDC token proves the run is
+# that workflow, so no npm token exists anywhere. The runner's npm is too
+# old to exchange that token, hence the upgrade step. Trusted publishing
+# cannot do a package's first publish, so 0.1.0 went out by hand.
+
 name: Publish
 
 on:
@@ -13,18 +20,18 @@ permissions:
   id-token: write
 
 jobs:
-  publish:
+  npm:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm install -g npm@latest
       - run: npm ci
       - run: npm run lint
       - run: npm run build
       - run: npm test
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
