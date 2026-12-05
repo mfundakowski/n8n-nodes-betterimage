@@ -34,4 +34,8 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
+      # n8n-node's prepublishOnly guard refuses a publish unless
+      # RELEASE_MODE is set; the GitHub release is the release step here.
       - run: npm publish --provenance --access public
+        env:
+          RELEASE_MODE: "1"
